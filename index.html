@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OireachtasDB</title>
 <style>
-  :root{
+:root{
     --bg:#0c2418; --bg-2:#10301f; --panel:#14361f; --panel-2:#1a4027;
     --line:rgba(226,232,220,.14); --line-2:rgba(226,232,220,.28);
     --ink:#e8ede4; --muted:#9fb3a3; --cream:#f2ead6; --accent:#8fd19e;
@@ -310,274 +310,32 @@
     .top-in{gap:10px}.stat{padding:16px 12px}
     nav.links{width:100%;justify-content:flex-start}
   }
+  mark{background:rgba(143,209,158,.28);color:var(--cream);border-radius:3px;padding:0 2px}
+  .demo-note{background:var(--panel);border:1px solid var(--line);
+    border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;
+    margin:0 0 22px;font-size:13.5px;color:var(--muted)}
+  .demo-note b{color:var(--cream)}
+  #app{min-height:60vh}
+  .loading{padding:80px 0;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
-  <a class="brand" href="https://oireachtasdb.ie/"><span class="mark">◎</span> OireachtasDB</a>
-  <form class="q" action="https://oireachtasdb.ie/search" method="get" role="search">
-    <input type="search" name="q" placeholder="Search the Official Report…"
-           value="" aria-label="Search debates">
-    <button type="submit">Search</button>
-  </form>
-  <nav class="links">
-    <a href="https://oireachtasdb.ie/votes">Votes</a>
-    <a href="https://oireachtasdb.ie/search">Debates</a>
-    <a href="https://oireachtasdb.ie/members">Members</a>
-    <a href="https://oireachtasdb.ie/faq">FAQ</a>
-  </nav>
-</div></header>
-
-
-<div class="hero"><div class="wrap">
-  <p class="eyebrow">Dáil &amp; Seanad Éireann · 2020-01-21 – Present</p>
-  <h1>What was said in the Dáil,<span class="it">and how they voted.</span></h1>
-  <p class="lede">Search six years of parliamentary debate. Every speaker shows
-    the party they belonged to <em>on the day they spoke</em>, every vote shows
-    how each member cast it, and everything can be downloaded with a citation.
-    Updated weekly.</p>
-
-  <form class="q hero-q" action="https://oireachtasdb.ie/search" method="get" role="search">
-    <input type="search" name="q" placeholder="Try “eviction ban” or “mica redress”…"
+  <a class="brand" href="#/"><span class="mark">◎</span> OireachtasDB</a>
+  <form class="q" onsubmit="go('#/search?q='+encodeURIComponent(this.qq.value));return false">
+    <input type="search" name="qq" id="topq" placeholder="Search the Official Report…"
            aria-label="Search debates">
     <button type="submit">Search</button>
   </form>
+  <nav class="links">
+    <a href="#/votes">Votes</a>
+    <a href="#/debates">Debates</a>
+    <a href="#/members">Members</a>
+    <a href="#/about">About</a>
+  </nav>
+</div></header>
 
-  <div class="statbar">
-    <div class="stat"><b>1,190</b><span>Sittings</span></div>
-    <div class="stat"><b>318,530</b><span>Contributions</span></div>
-    <div class="stat"><b>2,470</b><span>Votes</span></div>
-    <div class="stat"><b>186,260</b><span>Votes cast</span></div>
-    <div class="stat"><b>318</b><span>Members</span></div>
-  </div>
-</div></div>
-
-<section><div class="wrap">
-  <p class="sec-label">Start here</p>
-  <div class="grid">
-    <a class="card lift" href="https://oireachtasdb.ie/votes">
-      <h3>Browse the votes</h3>
-      <p class="note">Every division in the Dáil and Seanad — who voted Tá, who
-        voted Níl, and which party they sat for at the time.</p>
-    </a>
-    <a class="card lift" href="https://oireachtasdb.ie/search">
-      <h3>Search the debates</h3>
-      <p class="note">Full text of every contribution, filterable by party,
-        chamber and date. Search tips are on the page.</p>
-    </a>
-    <a class="card lift" href="https://oireachtasdb.ie/faq">
-      <h3>Common questions</h3>
-      <p class="note">What is covered, what is missing, how the party labels
-        work, and how to search.</p>
-    </a>
-  </div>
-</div></section>
-
-
-<section style="border-top:1px solid var(--line)"><div class="wrap">
-  <p class="sec-label">Latest votes</p>
-  <h2>Most recent divisions</h2>
-  <p class="sub">The last few recorded votes in either chamber.</p>
-  
-  <a class="vote-row" href="https://oireachtasdb.ie/vote/4">
-    <div class="vote-main">
-      <div class="vote-title">Development (Strategic Gas Reserve) Bill 2026: Committee and Remaining Stages</div>
-      <div class="rmeta">
-        <span>2026-07-16</span>
-        <span class="pill ok">Carried</span>
-        <span>Question put: </span>
-      </div>
-    </div>
-    <div class="tally">
-      <div><b class="ta">27</b><span>Tá</span></div>
-      <div><b class="nil">10</b><span>Níl</span></div>
-    </div>
-  </a>
-  
-  <a class="vote-row" href="https://oireachtasdb.ie/vote/3">
-    <div class="vote-main">
-      <div class="vote-title">Development (Strategic Gas Reserve) Bill 2026: Committee and Remaining Stages</div>
-      <div class="rmeta">
-        <span>2026-07-16</span>
-        <span class="pill no">Lost</span>
-        <span>Amendment put: </span>
-      </div>
-    </div>
-    <div class="tally">
-      <div><b class="ta">11</b><span>Tá</span></div>
-      <div><b class="nil">26</b><span>Níl</span></div>
-    </div>
-  </a>
-  
-  <a class="vote-row" href="https://oireachtasdb.ie/vote/2">
-    <div class="vote-main">
-      <div class="vote-title">Civil Law (Miscellaneous Provisions) Act 2022 (Section 9(2)) (Amount of Financial Contribution) Order 2025 (Revocation) Order 2026: Motion</div>
-      <div class="rmeta">
-        <span>2026-07-16</span>
-        <span class="pill no">Lost</span>
-        <span>Amendment put: </span>
-      </div>
-    </div>
-    <div class="tally">
-      <div><b class="ta">6</b><span>Tá</span></div>
-      <div><b class="nil">29</b><span>Níl</span></div>
-    </div>
-  </a>
-  
-  <a class="vote-row" href="https://oireachtasdb.ie/vote/1">
-    <div class="vote-main">
-      <div class="vote-title">An tOrd Gnó - Order of Business</div>
-      <div class="rmeta">
-        <span>2026-07-16</span>
-        <span class="pill ok">Carried</span>
-        <span>Question put: : &#34;That the Order of Business be agreed to.&#34;</span>
-      </div>
-    </div>
-    <div class="tally">
-      <div><b class="ta">18</b><span>Tá</span></div>
-      <div><b class="nil">11</b><span>Níl</span></div>
-    </div>
-  </a>
-  
-  <a class="vote-row" href="https://oireachtasdb.ie/vote/12">
-    <div class="vote-main">
-      <div class="vote-title">Social Housing Passport Bill 2026: Second Stage [Private Members]</div>
-      <div class="rmeta">
-        <span>2026-07-15</span>
-        <span class="pill ok">Carried</span>
-        <span>Amendment put: </span>
-      </div>
-    </div>
-    <div class="tally">
-      <div><b class="ta">81</b><span>Tá</span></div>
-      <div><b class="nil">69</b><span>Níl</span></div>
-    </div>
-  </a>
-  
-  <p class="note" style="margin-top:14px"><a href="https://oireachtasdb.ie/votes">All 2,470 votes →</a></p>
-</div></section>
-
-
-
-<section style="border-top:1px solid var(--line)"><div class="wrap">
-  <p class="sec-label">Latest debates</p>
-  <h2>What the House has been discussing</h2>
-  <p class="sub">Each debate is summarised from its own text — the sentences
-    below were spoken in the chamber, not written by us.</p>
-  <div class="grid">
-    
-    <a class="card lift" href="https://oireachtasdb.ie/debate/32424">
-      <div class="note" style="margin-bottom:6px">2026-07-16 ·
-        Dail · 28 speakers</div>
-      <h3>Fiscal Implications of a United Ireland: Statements</h3>
-      <p class="note">There are serious economic and fiscal issues to be considered but any discussion about a unified Ireland, a united Ireland or a new Ireland, or the island of Ireland operating as one, that s…</p>
-    </a>
-    
-    <a class="card lift" href="https://oireachtasdb.ie/debate/32466">
-      <div class="note" style="margin-bottom:6px">2026-07-16 ·
-        Seanad · 9 speakers</div>
-      <h3>Development (Strategic Gas Reserve) Bill 2026: Committee and Remaining Stages</h3>
-      <p class="note">Amendment No. 2 makes it absolutely clear that the strategic emergency gas reserve is exactly that: an emergency reserve.…</p>
-    </a>
-    
-    <a class="card lift" href="https://oireachtasdb.ie/debate/32434">
-      <div class="note" style="margin-bottom:6px">2026-07-16 ·
-        Dail · 8 speakers</div>
-      <h3>Waste Management (Single Household Waste Collection Service) Bill 2026: Second Stage [Private Members]</h3>
-      <p class="note">The Bill is the Waste Management (Single Household Waste Collection Service) Bill 2026. I welcome the opportunity to speak on the Waste Management (Household Waste Collection Service) Bill. …</p>
-    </a>
-    
-    <a class="card lift" href="https://oireachtasdb.ie/debate/32445">
-      <div class="note" style="margin-bottom:6px">2026-07-16 ·
-        Seanad · 22 speakers</div>
-      <h3>An tOrd Gnó - Order of Business</h3>
-      <p class="note">Apart from them, throughout Leinster House there are the ushers, the secretaries, the people manning the committees, the technical staff and the like, the catering staff and the bar staff. I…</p>
-    </a>
-    
-  </div>
-</div></section>
-
-
-<section style="border-top:1px solid var(--line)"><div class="wrap">
-  <p class="sec-label">Why the party labels matter</p>
-  <h2>Parties as they were, not as they are</h2>
-  <p class="sub">Members change party. When that happens, most archives quietly
-    relabel their old speeches with their new party. This one doesn't — a
-    contribution from 2020 carries the party its speaker held in 2020.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:8px">
-    
-    <span class="chip "
-          style="background:#77BB77;color:#111111"
-          title="Fianna Fáil — 66,651 contributions">
-      FF · 66,651</span>
-    
-    <span class="chip "
-          style="background:#1F5FA8;color:#FFFFFF"
-          title="Fine Gael — 54,730 contributions">
-      FG · 54,730</span>
-    
-    <span class="chip "
-          style="background:#111827;color:#FFFFFF"
-          title="Ceann Comhairle / Chair — 52,832 contributions">
-      CC · 52,832</span>
-    
-    <span class="chip "
-          style="background:#0C4A2F;color:#FFFFFF"
-          title="Sinn Féin — 47,549 contributions">
-      SF · 47,549</span>
-    
-    <span class="chip "
-          style="background:#5F6B7A;color:#FFFFFF"
-          title="Independent — 41,558 contributions">
-      IND · 41,558</span>
-    
-    <span class="chip "
-          style="background:#B7CF3C;color:#111111"
-          title="Green Party — 13,363 contributions">
-      GP · 13,363</span>
-    
-    <span class="chip "
-          style="background:#F79FB6;color:#111111"
-          title="People Before Profit–Solidarity — 12,770 contributions">
-      PBP · 12,770</span>
-    
-    <span class="chip "
-          style="background:#C8102E;color:#FFFFFF"
-          title="Labour — 12,383 contributions">
-      LAB · 12,383</span>
-    
-    <span class="chip "
-          style="background:#8B3A9E;color:#FFFFFF"
-          title="Social Democrats — 9,612 contributions">
-      SD · 9,612</span>
-    
-    <span class="chip "
-          style="background:#0F766E;color:#FFFFFF"
-          title="Aontú — 3,203 contributions">
-      AON · 3,203</span>
-    
-    <span class="chip "
-          style="background:#E0A800;color:#111111"
-          title="Independent Ireland — 1,440 contributions">
-      II · 1,440</span>
-    
-    <span class="chip "
-          style="background:#7C5CD6;color:#FFFFFF"
-          title="Independents 4 Change — 751 contributions">
-      I4C · 751</span>
-    
-    <span class="chip "
-          style="background:#5C6F00;color:#FFFFFF"
-          title="100% Redress — 205 contributions">
-      RDR · 205</span>
-    
-  </div>
-  <p class="note" style="margin-top:16px">Several parties share a colour family
-    — Fianna Fáil, Sinn Féin, the Greens and Aontú are all green — so the
-    abbreviation, not the colour, is what identifies a party. Colours are chosen
-    for legibility and are not official party branding.</p>
-</div></section>
-
+<main id="app"><div class="wrap"><p class="loading">Loading sample…</p></div></main>
 
 <footer><div class="wrap">
   <p>Source: Houses of the Oireachtas Official Report, licensed
@@ -586,8 +344,485 @@
   fetch timestamp identifying the version quoted.</p>
   <p>Party colours are functional design choices for legibility and are
   <em>not</em> official party branding.</p>
-  <p><a href="https://oireachtasdb.ie/faq">FAQ</a> · <a href="https://oireachtasdb.ie/evidence">How this was built and tested</a></p>
-</div>  <div class="wrap"><p style="margin-top:14px">Static snapshot of the home page. The running site is at <a href="https://oireachtasdb.ie">oireachtasdb.ie</a>.</p></div>
-</footer>
+  <p><b>This is a demonstration</b> running on a sample of the corpus held in
+  the browser. The full site is at
+  <a href="https://oireachtasdb.ie">oireachtasdb.ie</a>.</p>
+</div></footer>
+
+<script>
+let D = null, TINT = localStorage.getItem('oir-tint') === '1';
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => (n == null ? '—' : Number(n).toLocaleString('en-IE'));
+const go = h => { location.hash = h; };
+
+function party(code) {
+  return D.parties[code] || {n:'Unresolved', c:'#9CA3AF', o:'#111111'};
+}
+function chip(code, extra) {
+  const p = party(code);
+  return `<span class="chip${code==='??'?' unres':''}" title="${esc(p.n)}"
+    style="background:${p.c};color:${p.o}${extra||''}">${esc(code||'??')}</span>`;
+}
+function pill(outcome) {
+  const k = outcome === 'Carried' ? 'ok' : (outcome === 'Lost' ? 'no' : 'un');
+  return `<span class="pill ${k}">${esc(outcome)}</span>`;
+}
+function demoNote(what) {
+  return `<div class="demo-note"><b>Demonstration.</b> ${what} The live site
+    covers ${fmt(D.totals.speeches)} contributions and
+    ${fmt(D.totals.divisions)} votes from ${D.totals.date_start} onward.</div>`;
+}
+
+/* ---------- search: AND by default, quoted phrases, -exclusions ---------- */
+function parseQuery(raw) {
+  const phrases = [], terms = [], nots = [];
+  let rest = raw.replace(/"([^"]+)"/g, (m, p) => { phrases.push(p.toLowerCase().trim()); return ' '; });
+  rest.split(/\s+/).forEach(t => {
+    if (!t) return;
+    if (t.startsWith('-') && t.length > 1) nots.push(t.slice(1).toLowerCase());
+    else terms.push(t.toLowerCase());
+  });
+  return {phrases, terms, nots};
+}
+function searchSpeeches(raw) {
+  const {phrases, terms, nots} = parseQuery(raw);
+  if (!phrases.length && !terms.length) return [];
+  return D.speeches.filter(s => {
+    const t = s.x.toLowerCase();
+    if (!phrases.every(p => t.includes(p))) return false;
+    if (!terms.every(w => t.includes(w))) return false;
+    if (nots.some(w => t.includes(w))) return false;
+    return true;
+  });
+}
+/* Show the passage that actually matched, not the opening of the speech. */
+function snippet(text, raw) {
+  const {phrases, terms} = parseQuery(raw);
+  const needle = (phrases[0] || terms[0] || '').toLowerCase();
+  const lower = text.toLowerCase();
+  let i = needle ? lower.indexOf(needle) : 0;
+  if (i < 0) i = 0;
+  const start = Math.max(0, i - 90), end = Math.min(text.length, start + 380);
+  let out = esc(text.slice(start, end));
+  [...phrases, ...terms].forEach(w => {
+    if (!w) return;
+    out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi'),
+                      '<mark>$1</mark>');
+  });
+  return (start > 0 ? '…' : '') + out + (end < text.length ? '…' : '');
+}
+
+/* ---------------------------- views ---------------------------- */
+function viewHome() {
+  const votes = D.divisions.slice(0, 5), debs = D.debates.slice(0, 4);
+  const counts = {};
+  D.speeches.forEach(s => counts[s.p] = (counts[s.p] || 0) + 1);
+  const chips = Object.entries(counts).sort((a,b) => b[1]-a[1])
+    .map(([c,n]) => `${chip(c)} <span class="note">${fmt(n)}</span>`).join(' &nbsp; ');
+  return `
+  <div class="hero"><div class="wrap">
+    <p class="eyebrow">Dáil &amp; Seanad Éireann · ${D.totals.date_start} – Present</p>
+    <h1>What was said in the Dáil,<span class="it">and how they voted.</span></h1>
+    <p class="lede">Every speaker shows the party they belonged to
+      <em>on the day they spoke</em>, every vote shows how each member cast it,
+      and everything can be downloaded with a citation.</p>
+    <form class="q hero-q" onsubmit="go('#/search?q='+encodeURIComponent(this.hq.value));return false">
+      <input type="search" name="hq" placeholder="Try “special educational needs” or “housing”…">
+      <button type="submit">Search</button>
+    </form>
+    <div class="statbar">
+      <div class="stat"><b>${fmt(D.totals.sittings)}</b><span>Sittings</span></div>
+      <div class="stat"><b>${fmt(D.totals.speeches)}</b><span>Contributions</span></div>
+      <div class="stat"><b>${fmt(D.totals.divisions)}</b><span>Votes</span></div>
+      <div class="stat"><b>${fmt(D.totals.member_votes)}</b><span>Votes cast</span></div>
+      <div class="stat"><b>${fmt(D.totals.members)}</b><span>Members</span></div>
+    </div>
+  </div></div>
+
+  <section><div class="wrap">
+    ${demoNote(`You are browsing ${D.sample.debates} recent debates,
+      ${fmt(D.sample.speeches)} contributions and ${D.sample.divisions} votes,
+      loaded into your browser so everything here works without a server.`)}
+    <p class="sec-label">Start here</p>
+    <div class="grid">
+      <a class="card lift" href="#/votes"><h3>Browse the votes</h3>
+        <p class="note">Who voted Tá, who voted Níl, and which party they sat
+          for at the time.</p></a>
+      <a class="card lift" href="#/debates"><h3>Search the debates</h3>
+        <p class="note">Full text, with the matching passage shown in each
+          result.</p></a>
+      <a class="card lift" href="#/about"><h3>How it works</h3>
+        <p class="note">What is covered, what is missing, and how the party
+          labels are resolved.</p></a>
+    </div>
+  </div></section>
+
+  <section style="border-top:1px solid var(--line)"><div class="wrap">
+    <p class="sec-label">Latest votes</p><h2>Most recent divisions</h2>
+    <p class="sub">The last few recorded votes in either chamber.</p>
+    ${votes.map(voteRow).join('')}
+    <p class="note" style="margin-top:14px"><a href="#/votes">All votes in this sample →</a></p>
+  </div></section>
+
+  <section style="border-top:1px solid var(--line)"><div class="wrap">
+    <p class="sec-label">Latest debates</p><h2>What the House has been discussing</h2>
+    <p class="sub">Each debate is summarised from its own text — the sentences
+      below were spoken in the chamber, not written by us.</p>
+    <div class="grid">${debs.map(d => `
+      <a class="card lift" href="#/debate/${d.id}">
+        <div class="note" style="margin-bottom:6px">${d.d} ·
+          ${d.ho[0].toUpperCase()+d.ho.slice(1)} · ${d.nsp} speakers</div>
+        <h3>${esc(d.h)}</h3>
+        <p class="note">${esc(d.s.slice(0,180))}…</p></a>`).join('')}</div>
+  </div></section>
+
+  <section style="border-top:1px solid var(--line)"><div class="wrap">
+    <p class="sec-label">Why the party labels matter</p>
+    <h2>Parties as they were, not as they are</h2>
+    <p class="sub">Members change party. When that happens, most archives quietly
+      relabel their old speeches. This one doesn't.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">${chips}</div>
+  </div></section>`;
+}
+
+function voteRow(v) {
+  return `<a class="vote-row" href="#/vote/${v.id}">
+    <div class="vote-main">
+      <div class="vote-title">${esc(v.t || v.s || 'Division')}</div>
+      <div class="rmeta"><span>${v.d}</span>${pill(v.o)}
+        ${v.der ? '<span class="note">derived from tallies</span>' : ''}
+        ${v.s && v.t ? `<span>${esc(v.s.slice(0,80))}</span>` : ''}</div>
+    </div>
+    <div class="tally">
+      <div><b class="ta">${fmt(v.ta)}</b><span>Tá</span></div>
+      <div><b class="nil">${fmt(v.nil)}</b><span>Níl</span></div>
+    </div></a>`;
+}
+
+function viewVotes() {
+  return `<section><div class="wrap">
+    <p class="sec-label">Votes</p><h2>Recorded votes</h2>
+    <p class="sub">Every division in this sample, newest first, with how each
+      member voted and the party they held on the day.</p>
+    ${demoNote(`Showing the ${D.sample.divisions} most recent divisions.`)}
+    ${D.divisions.map(voteRow).join('')}
+  </div></section>`;
+}
+
+function viewVote(id) {
+  const v = D.divisions.find(x => String(x.id) === String(id));
+  if (!v) return notFound('Vote');
+  const rows = D.votes.filter(x => String(x.d) === String(id));
+  const side = k => rows.filter(r => r.s === k);
+  const block = (k, label) => {
+    const rs = side(k); if (!rs.length) return '';
+    const byParty = {};
+    rs.forEach(r => (byParty[r.p] = byParty[r.p] || []).push(r));
+    const ordered = Object.entries(byParty).sort((a,b) => b[1].length - a[1].length);
+    return `<div class="side ${k}">
+      <div class="side-head"><h3>${label}</h3><span>${rs.length}</span></div>
+      <ul class="party-tally">${ordered.map(([c,ms]) =>
+        `<li>${chip(c)}<span>${esc(party(c).n)}</span><b>${ms.length}</b></li>`).join('')}</ul>
+      <div class="member-list">${ordered.map(([c,ms]) => ms.map(m =>
+        `<div class="member">${chip(c,';font-size:10px;padding:1.5px 6px')}
+          <span class="mname">${m.mc ? `<a href="#/member/${m.mc}">${esc(m.w)}</a>` : esc(m.w)}</span>
+        </div>`).join('')).join('')}</div></div>`;
+  };
+  const deb = v.sec ? D.debates.find(d => String(d.id) === String(v.sec)) : null;
+  return `<section><div class="wrap">
+    <p class="sec-label"><a href="#/votes" style="text-decoration:none">← All votes</a></p>
+    <h2>${esc(v.t || v.s || 'Division')}</h2>
+    <div class="rmeta" style="margin:10px 0 22px">
+      <span>${v.d}</span>${pill(v.o)}<span>${esc(v.ch||'')}</span>
+      ${v.s ? `<span>${esc(v.s)}</span>` : ''}</div>
+    ${v.der ? `<p class="note" style="margin:-12px 0 22px">The Oireachtas did not
+      record an outcome for this division. The tallies survived and differ, so the
+      result above follows arithmetically — computed here, not quoted.</p>` : ''}
+    <div class="tally-big">
+      <div class="tb ta"><b>${fmt(v.ta)}</b><span>Tá</span></div>
+      <div class="tb nil"><b>${fmt(v.nil)}</b><span>Níl</span></div>
+      ${v.st ? `<div class="tb"><b>${fmt(v.st)}</b><span>Staon</span></div>` : ''}
+    </div>
+    ${deb ? `<div class="ractions" style="margin-top:20px">
+      <a href="#/debate/${deb.id}">Read the debate</a></div>` : ''}
+    ${v.tel ? `<h3 class="speech-heading">Tellers</h3>
+      <p class="note" style="margin-top:0">${esc(v.tel)}</p>` : ''}
+    <div class="sides">${block('ta','Tá')}${block('nil','Níl')}${block('staon','Staon')}</div>
+    <p class="note" style="margin-top:24px">Party shown is the one each member
+      held on ${v.d}, frozen by a dated join — not their party today. The source
+      API publishes no date of birth and returns an empty gender field, so no age
+      or gender breakdown is shown.</p>
+  </div></section>`;
+}
+
+function viewDebates() {
+  return `<section><div class="wrap">
+    <p class="sec-label">Debates</p><h2>Every debate</h2>
+    <p class="sub">Newest first. Use the search box above to look inside them.</p>
+    ${demoNote(`Showing ${D.sample.debates} recent debates.`)}
+    ${D.debates.map(d => `<a class="debate-row" href="#/debate/${d.id}">
+      <div class="rmeta" style="margin-bottom:7px">
+        <span>${d.d}</span><span>· ${d.ho[0].toUpperCase()+d.ho.slice(1)}</span>
+        <span>· ${d.nsp} speakers</span><span>· ${fmt(d.nw)} words</span>
+        ${d.g === 'oral_question' ? '<span class="pill un">Questions</span>' : ''}</div>
+      <div class="vote-title">${esc(d.h)}</div>
+      <p class="note" style="margin:7px 0 0">${esc(d.s.slice(0,190))}…</p></a>`).join('')}
+  </div></section>`;
+}
+
+function turn(s, current) {
+  const p = party(s.p);
+  const style = TINT ? ` style="background:${tintOf(s.p)};border-left:3px solid ${p.c}"` : '';
+  return `<article class="turn${current ? ' current' : ''}"${style} id="s${s.id}">
+    <div class="turn-head">${chip(s.p)}<span class="who">${
+      s.mc ? `<a href="#/member/${s.mc}" style="color:inherit">${esc(s.w)}</a>` : esc(s.w)}</span>
+      ${s.c ? `<span class="note">· ${esc(s.c)}</span>` : ''}
+      ${s.l === 'ga' ? '<span class="note">· Gaeilge</span>' : ''}</div>
+    <div class="turn-body">${s.x.split('\n').filter(x => x.trim())
+      .map(x => `<p>${esc(x)}</p>`).join('')}</div></article>`;
+}
+/* Tints are solved to a constant luminance so text contrast barely varies. */
+function tintOf(code) {
+  const hex = party(code).c.replace('#','');
+  const r = parseInt(hex.slice(0,2),16)/255, g = parseInt(hex.slice(2,4),16)/255,
+        b = parseInt(hex.slice(4,6),16)/255;
+  const mx = Math.max(r,g,b), mn = Math.min(r,g,b); let h = 0;
+  if (mx !== mn) {
+    const d2 = mx - mn;
+    if (mx === r) h = ((g-b)/d2 + (g < b ? 6 : 0));
+    else if (mx === g) h = (b-r)/d2 + 2; else h = (r-g)/d2 + 4;
+    h /= 6;
+  }
+  const [R,G,B] = hsl(h, 0.30, 0.185);
+  return `rgb(${R},${G},${B})`;
+}
+function hsl(h, s, l) {
+  const f = n => { const k = (n + h*12) % 12;
+    const a = s * Math.min(l, 1-l);
+    return Math.round(255 * (l - a * Math.max(-1, Math.min(k-3, 9-k, 1)))); };
+  return [f(0), f(8), f(4)];
+}
+
+function viewDebate(id) {
+  const d = D.debates.find(x => String(x.id) === String(id));
+  if (!d) return notFound('Debate');
+  const sp = D.speeches.filter(s => String(s.s) === String(id)).sort((a,b) => a.o - b.o);
+  const maxc = Math.max(...d.t.map(t => t[2]), 1);
+  const divs = D.divisions.filter(v => String(v.sec) === String(id));
+  return `<section><div class="wrap read">
+    <p class="sec-label">${d.ho[0].toUpperCase()+d.ho.slice(1)} Éireann · ${d.d}</p>
+    <h2>${esc(d.h)}</h2>
+    <p class="note" style="margin:10px 0 18px">${d.nc} contributions ·
+      ${d.nsp} speakers · ${fmt(d.nw)} words</p>
+    <div class="ractions" style="margin:0 0 4px">
+      <button type="button" class="toggle" onclick="toggleTint()"
+        aria-pressed="${TINT}">Colour by party${TINT ? ': on' : ''}</button></div>
+    ${d.s ? `<div class="card summary-card">
+      <div class="summary-head"><h3>Summary of this debate</h3>
+        <span class="tag">Auto-generated</span></div>
+      ${d.s.split('\n\n').map(p => `<p class="summary-body">${esc(p)}</p>`).join('')}
+      <p class="note summary-foot">Built by scoring every sentence on how
+        distinctive its language is, then quoting the highest-scoring ones back
+        <strong>word for word and in the order spoken</strong>. Nothing is
+        paraphrased or invented.</p></div>` : ''}
+    ${d.t.length ? `<h3 class="speech-heading">Most used terms in this debate</h3>
+      <p class="sub">Ranked by how distinctive each word is to this debate rather
+        than common to all parliamentary language.</p>
+      <div class="termbars">${d.t.map(([t,w,c]) => `<div class="termbar">
+        <span class="tname">${esc(t)}</span>
+        <span class="tbar"><i style="width:${(100*c/maxc).toFixed(1)}%"></i></span>
+        <span class="tcount">${c}</span></div>`).join('')}</div>` : ''}
+    ${divs.length ? `<h3 class="speech-heading">How this debate ended</h3>
+      ${divs.map(v => `<div class="rmeta" style="margin-bottom:7px">${pill(v.o)}
+        <a href="#/vote/${v.id}" style="color:var(--ink)">${esc(v.s||'Division')}</a>
+        <span>· ${fmt(v.ta)} Tá – ${fmt(v.nil)} Níl</span></div>`).join('')}` : ''}
+    <h3 class="speech-heading">The full debate</h3>
+    <p class="sub">All ${sp.length} contributions, in the order they were made.</p>
+    ${sp.map(s => turn(s)).join('')}
+  </div></section>`;
+}
+
+function viewSearch(q, page) {
+  page = page || 1;
+  const per = 20;
+  const hits = q ? searchSpeeches(q) : [];
+  const byDate = hits.slice().sort((a,b) => {
+    const da = D.debates.find(d => String(d.id) === String(a.s));
+    const db = D.debates.find(d => String(d.id) === String(b.s));
+    return (db?.d || '').localeCompare(da?.d || '');
+  });
+  const win = byDate.slice((page-1)*per, page*per);
+  const pages = Math.ceil(byDate.length / per);
+  return `<section><div class="wrap">
+    <p class="sec-label">Search</p>
+    ${demoNote(`Searching ${fmt(D.sample.speeches)} contributions from
+      ${D.sample.debates} recent debates.`)}
+    <div class="card" style="max-width:640px;margin-bottom:22px">
+      <h3 style="margin:0 0 10px">How search works</h3>
+      <table style="font-size:13.5px">
+        <tr><td><code>mica redress</code></td><td class="note">Both words</td></tr>
+        <tr><td><code>"mica redress"</code></td><td class="note">That exact phrase</td></tr>
+        <tr><td><code>housing -dublin</code></td><td class="note">Excluding Dublin</td></tr>
+      </table></div>
+    ${!q ? '<p class="note">Type something in the search box above.</p>' :
+      (!byDate.length ? `<h2>No results for “${esc(q)}”</h2>
+        <p class="note">All of your words must appear in the same contribution.
+          Try fewer words, or drop the quotation marks.</p>` :
+      `<h2>${fmt(byDate.length)} result${byDate.length===1?'':'s'} for “${esc(q)}”</h2>
+       <p class="sub">Showing ${(page-1)*per+1}–${(page-1)*per+win.length}, newest first.</p>
+       ${win.map(s => {
+         const d = D.debates.find(x => String(x.id) === String(s.s));
+         return `<article class="result">
+           <div class="rmeta">${chip(s.p)}
+             <span class="who">${esc(s.w)}</span>
+             ${s.c ? `<span>· ${esc(s.c)}</span>` : ''}
+             <span>· ${d ? d.d : ''}</span>
+             ${s.l==='ga' ? '<span>· <em>Gaeilge</em></span>' : ''}</div>
+           ${d ? `<div class="note" style="margin-bottom:7px">${esc(d.h)}</div>` : ''}
+           <p class="snippet">${snippet(s.x, q)}</p>
+           <div class="ractions">
+             <a href="#/debate/${s.s}">Read in context</a></div></article>`; }).join('')}
+       ${pages > 1 ? `<div class="pager">
+         ${page>1 ? `<a href="#/search?q=${encodeURIComponent(q)}&page=${page-1}">← Previous</a>` : ''}
+         <span class="note">Page ${page} of ${pages}</span>
+         ${page<pages ? `<a href="#/search?q=${encodeURIComponent(q)}&page=${page+1}">Next →</a>` : ''}
+       </div>` : ''}`)}
+  </div></section>`;
+}
+
+function viewMembers() {
+  const agg = {};
+  D.speeches.forEach(s => { if (!s.mc) return;
+    (agg[s.mc] = agg[s.mc] || {w:s.w, p:s.p, c:s.c, n:0, v:0}).n++; });
+  D.votes.forEach(v => { if (!v.mc) return;
+    (agg[v.mc] = agg[v.mc] || {w:v.w, p:v.p, c:null, n:0, v:0}).v++; });
+  const list = Object.entries(agg).sort((a,b) => (b[1].n+b[1].v) - (a[1].n+a[1].v));
+  return `<section><div class="wrap">
+    <p class="sec-label">Members</p><h2>Members in this sample</h2>
+    ${demoNote(`${list.length} members appear in the sampled debates and votes.`)}
+    <div class="member-grid">${list.map(([mc,m]) => `
+      <a class="member-card" href="#/member/${mc}">
+        <div class="rmeta" style="margin-bottom:6px">${chip(m.p)}
+          ${m.c ? `<span>${esc(m.c)}</span>` : ''}</div>
+        <div class="mtitle">${esc(m.w)}</div>
+        <div class="note" style="margin-top:5px">${fmt(m.n)} contributions ·
+          ${fmt(m.v)} votes</div></a>`).join('')}</div>
+  </div></section>`;
+}
+
+function viewMember(mc) {
+  const sp = D.speeches.filter(s => s.mc === mc);
+  const vs = D.votes.filter(v => v.mc === mc);
+  if (!sp.length && !vs.length) return notFound('Member');
+  const name = (sp[0] || vs[0]).w;
+  const sides = {ta:0, nil:0, staon:0};
+  vs.forEach(v => sides[v.s] = (sides[v.s]||0)+1);
+  const parties = {};
+  sp.forEach(s => parties[s.p] = (parties[s.p]||0)+1);
+  return `<section><div class="wrap read">
+    <p class="sec-label"><a href="#/members" style="text-decoration:none">← All members</a></p>
+    <h2>${esc(name)}</h2>
+    <div class="statbar" style="margin:26px 0 0;border-bottom:1px solid var(--line)">
+      <div class="stat"><b>${fmt(sp.length)}</b><span>Contributions</span></div>
+      <div class="stat"><b>${fmt(vs.length)}</b><span>Votes cast</span></div>
+      <div class="stat"><b>${fmt(sides.ta)}</b><span>Tá</span></div>
+      <div class="stat"><b>${fmt(sides.nil)}</b><span>Níl</span></div>
+    </div>
+    ${Object.keys(parties).length ? `<h3 class="speech-heading">Party as recorded</h3>
+      <p class="sub">The party held on the day of each contribution.</p>
+      <div class="scroll"><table><tr><th>Party</th><th class="num">Contributions</th></tr>
+      ${Object.entries(parties).sort((a,b)=>b[1]-a[1]).map(([c,n]) =>
+        `<tr><td>${chip(c)} ${esc(party(c).n)}</td><td class="num">${fmt(n)}</td></tr>`).join('')}
+      </table></div>` : ''}
+    ${sp.length ? `<h3 class="speech-heading">Contributions</h3>
+      ${sp.slice(0,25).map(s => {
+        const d = D.debates.find(x => String(x.id) === String(s.s));
+        return `<article class="turn"><div class="turn-head">${chip(s.p)}
+          <span class="note">${d ? d.d : ''} · ${d ? esc(d.h) : ''}</span></div>
+          <div class="turn-body"><p>${esc(s.x.slice(0,420))}${s.x.length>420?'…':''}</p></div>
+          <div class="ractions"><a href="#/debate/${s.s}">Read in context</a></div>
+        </article>`; }).join('')}` : ''}
+  </div></section>`;
+}
+
+function viewAbout() {
+  return `<section><div class="wrap read">
+    <p class="sec-label">About</p><h2>How this works</h2>
+    ${demoNote('Everything on this page is real Official Report text.')}
+    <div class="faq"><h3>What is this?</h3>
+      <p>A search interface over the official record of what is said in Dáil
+      Éireann and Seanad Éireann, and how members voted.</p></div>
+    <div class="faq"><h3>Why does a speaker's party sometimes look out of date?</h3>
+      <p>Because it is deliberately the party they held <strong>on the day they
+      spoke</strong>. Members change party, and most archives quietly relabel
+      their old speeches. A contribution from 2020 here keeps its 2020 party.</p></div>
+    <div class="faq"><h3>Are the summaries written by AI?</h3>
+      <p>No. Each summary scores every sentence in the debate on how distinctive
+      its wording is, then quotes the highest-scoring sentences back word for word
+      and in the order spoken. Nothing is paraphrased or generated. If a sentence
+      appears in a summary, somebody said it in the chamber.</p></div>
+    <div class="faq"><h3>What is not included?</h3>
+      <p>Written parliamentary answers, which the Oireachtas publishes separately;
+      committee transcripts, though committee votes are held; and anything said in
+      private session, which is not published at all.</p></div>
+    <div class="faq"><h3>Why is there no age or gender breakdown on votes?</h3>
+      <p>The source API publishes no date of birth and returns an empty gender
+      field for every member in this period. Showing one would mean inventing it.</p></div>
+    <div class="faq"><h3>Are the party colours official?</h3>
+      <p>No. They are chosen so parties stay distinguishable in greyscale and to
+      colour-blind readers. Fianna Fáil, Sinn Féin, the Greens and Aontú are all
+      green, so the abbreviation on each chip identifies the party, not the colour.</p></div>
+    <div class="faq"><h3>Can I quote it?</h3>
+      <p>Yes. The Official Report is published under CC BY 4.0. On the full site
+      every download carries the record address and the time it was fetched — the
+      Report is revised after publication, so a citation without a timestamp
+      cannot be checked later.</p></div>
+  </div></section>`;
+}
+
+function notFound(what) {
+  return `<section><div class="wrap"><h2>${what} not found</h2>
+    <p class="note">It may not be part of this demonstration sample.
+      <a href="#/">Back to the home page</a>.</p></div></section>`;
+}
+
+function toggleTint() {
+  TINT = !TINT;
+  localStorage.setItem('oir-tint', TINT ? '1' : '0');
+  render();
+}
+
+/* ---------------------------- router ---------------------------- */
+function render() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [path, qs] = h.split('?');
+  const params = new URLSearchParams(qs || '');
+  const parts = path.split('/').filter(Boolean);
+  let html;
+  if (!parts.length) html = viewHome();
+  else if (parts[0] === 'votes') html = viewVotes();
+  else if (parts[0] === 'vote') html = viewVote(parts[1]);
+  else if (parts[0] === 'debates') html = viewDebates();
+  else if (parts[0] === 'debate') html = viewDebate(parts[1]);
+  else if (parts[0] === 'members') html = viewMembers();
+  else if (parts[0] === 'member') html = viewMember(parts[1]);
+  else if (parts[0] === 'about') html = viewAbout();
+  else if (parts[0] === 'search')
+    html = viewSearch(params.get('q') || '', parseInt(params.get('page') || '1', 10));
+  else html = notFound('Page');
+  app.innerHTML = html;
+  const t = document.getElementById('topq');
+  if (t && parts[0] === 'search') t.value = params.get('q') || '';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', render);
+
+fetch('data.json').then(r => r.json()).then(d => { D = d; render(); })
+  .catch(() => { app.innerHTML = `<div class="wrap"><p class="loading">
+    Could not load the sample data. If you opened this file directly, serve the
+    folder instead: <code>python -m http.server</code></p></div>`; });
+</script>
 </body>
 </html>

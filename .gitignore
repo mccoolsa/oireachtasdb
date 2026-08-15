@@ -10,6 +10,8 @@ reference/
 # Application source and working documents
 src/
 app/
+demo_shell.html
+_check.js
 requirements.txt
 run.cmd
 CLAUDE.md

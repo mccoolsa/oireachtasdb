@@ -5,10 +5,20 @@
 Search over the Official Report of the Houses of the Oireachtas — every Dáil and Seanad debate
 from 2020 onward, and every recorded vote. From the use of the Oireachtas API.
 
-Going live at **[oireachtasdb.ie](https://oireachtasdb.ie)**. `index.html` in this repo is a
-static snapshot of the home page. Updated weekly Monday 01:00 GMT.
+Going live at **[oireachtasdb.ie](https://oireachtasdb.ie)**. Updated weekly Monday 01:00 GMT.
 
 **This current database is yet to go live - so figures, contributions and other metrics are valid from 2020 to 01-08-2026.**
+
+`index.html` in this repo is a **working demonstration** — search, votes, debates and members
+all function, running on a real sample of the corpus held in the browser. No server or
+database needed. Open it from GitHub Pages, or locally:
+
+```bash
+python -m http.server
+```
+
+then visit `http://localhost:8000`. Opening the file directly with `file://` won't work, as the
+browser blocks it from loading the data.
 
 ## What it does
 
@@ -35,6 +45,12 @@ result.
 **Citations.** Every result downloads with the record URI and the timestamp it was fetched. The
 Official Report is revised after publication, so a citation without a timestamp cannot be
 checked later.
+
+## What's in the demonstration
+
+150 recent debates, 2,726 contributions, 150 divisions with their full rolls, and every member
+appearing in them — about 1.4 MB compressed. Every word of it is real Official Report text.
+The demo says so on each page rather than implying it is the whole archive.
 
 ## Scale (for demonstration)
 
@@ -82,4 +98,7 @@ colour, identifies the party.
 
 Data is the Official Report of the Houses of the Oireachtas, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), retrieved from their open data API.
-No Oireachtas data is redistributed in this repository.
+
+`data.json` contains the demonstration sample — real Official Report text, redistributed here
+under that licence, with the Houses of the Oireachtas credited as the source. It is a subset;
+the full archive is at [data.oireachtas.ie](https://data.oireachtas.ie).
