@@ -26,3 +26,23 @@ What Didn't Work.md
 __pycache__/
 .env
 .venv/
+NEXT.md
+
+# Deployment (Cloudflare Worker + D1 publish, retired Fly config, runbook)
+# stays local, for the same reason src/ and app/ do: this repo publishes the
+# home page and README.
+worker/
+deploy/
+DEPLOY.md
+Dockerfile
+fly.toml
+.dockerignore
+
+# Agent/editor instruction files. Same reason CLAUDE.md is ignored: the public
+# repo carries no indication of how it was built.
+AGENTS.md
+.claude/
+
+# Local working files
+scratch/
+scripts/
